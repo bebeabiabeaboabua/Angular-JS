@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Declara que o documento é HTML5 -->
+<html ng-app="Pizzaria">
+<!-- 
+  ng-app="Pizzaria"
+  Diz ao AngularJS qual é o módulo principal da aplicação
+-->
+
+<head>
+    <!-- Define o conjunto de caracteres (acentos, ç, etc) -->
+    <meta charset="UTF-8">
+
+    <!-- 
+      Faz o site se adaptar corretamente a telas menores (celular/tablet)
+      Sem isso, layouts quebram em mobile
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título que aparece na aba do navegador -->
+    <title>Pizzaria</title>
+
+    <!-- ================= ANGULARJS ================= -->
+    <!-- Biblioteca principal do AngularJS (framework) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- ================= SCRIPTS DA APLICAÇÃO ================= -->
+    <!-- 
+      Arquivo do módulo
+      SEMPRE vem antes dos controllers
+    -->
+    <script src="js/pizza.module.js"></script>
+
+    <!-- 
+      Arquivo do controller
+      Contém a lógica da aplicação
+    -->
+    <script src="js/pizza.controller.js"></script>
+</head>
+
+<body ng-controller="PizzariaController">
+<!-- 
+  ng-controller="PizzariaController"
+  Conecta o HTML ao controller do Angular
+-->
+
+    <!-- Texto fixo (HTML puro) -->
+    <h1>ola{{name}}</h1>
+
+    <!-- 
+      {{ titulo }}
+      Interpolação do AngularJS
+      Mostra o valor da variável $scope.titulo definida no controller
+    -->
+    <h1>{{ titulo }}</h1>
+    <p>{{aluno}}</p>
+
+    <!-- feltro -->
+     <input type="text" placeholder="filter" ng-model="search">
+
+    <ul>
+        <li ng-repeat="item in pedido | filter:search track by $index">{{item}}</li>
+    </ul>
+
+    <input type="text" id="texto" ng-model="name">
+
+    <!-- senhor botao que adiciona elemento ao pedido -->
+     <button type="button" ng-click="send(name)">adicionar ao pedido</button>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html ng-app="Pizzaria">
+<head>
+	<meta charset="UTF-8">
+	 <title>Pizzaria</title>
+
+	<link rel="stylesheet" href="css/style.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="js/pizza.module.js"></script>
+    <script src="js/pizza.controller.js"></script>
+	
+
+
+</head>
+<body>
+		<app-header 
+		titulo="Bolos"
+		total="pedidos.length">
+		</app-header>
+
+
+	<div class="container"  ng-controller="PizzariaController">
+		
+
+		<p class="sem-pedidos" ng-if="pedidos.length === 0">
+  Sem pedidos cadastrados
+</p>
+
+		
+		<div class="lista-pedidos" ng-repeat="p in pedidos">
+		<div class="pedido com-cartaz">
+			<h1>Cliente: {{p.cliente}}</h1>
+
+			<button class="del" title="Excluir" ng-click="removerPedido(p.id)"></button>
+
+			<img src="img/receipt.png">
+
+			<ul>
+			<li><strong>Fatias:</strong> {{p.fatias}}</li>
+			<li><strong>Massa:</strong> {{p.massa}}</li>
+			<li><strong>Recheio:</strong> {{p.recheio}}</li>
+			<li><strong>Cobertura:</strong> {{p.cobertura}}</li>
+			<li><strong>Extra:</strong> {{p.extra}}</li>
+			<li><strong>Valor: R$</strong> {{p.valor}}</li>
+
+			<button type="button" title="Editar" ng-click="editarPedido(p)">Editar</button>
+			</ul>
+		</div>
+	
+			
+		</div>
+
+		<hr>
+
+		<form class="form-pedidos" ng-submit="salvarPedido()">
+			<h1>Personalize seu Pedido</h1>
+			<div class="form-campo pequeno">
+				<label for="cliente">Cliente</label>
+				<input type="text" id="cliente"ng-model="novoPedido.cliente">
+			</div>
+			<div class="form-campo pequeno">
+				<label for="fatias">Fatias</label>
+				<input type="number" id="fatias" ng-model="novoPedido.fatias">
+			</div>
+
+			<div class="form-campo medio">
+				<label for="sabor">Massa</label>
+				<input type="text" id="massa" ng-model="novoPedido.massa">
+			</div>
+
+			<div class="form-campo medio">
+				<label for="sabor">Recheio</label>
+				<input type="text" id="recheio" ng-model="novoPedido.recheio">
+			</div>
+
+			<div class="form-campo medio">
+				<label for="sabor">Cobertura</label>
+				<input type="text" id="cobertura" ng-model="novoPedido.cobertura">
+			</div>
+			<div class="form-campo medio">
+				<label for="sabor">Extra</label>
+				<input type="text" id="extra" ng-model="novoPedido.extra">
+			</div>
+
+			<div class="form-campo pequeno">
+				<label for="valor">Valor</label>
+				<input type="text" id="valor" ng-model="novoPedido.valor">
+			</div>
+
+			<footer>
+				<button type="reset">Limpar</button>
+				<button type="submit">{{ editandoId !== null ? 'Atualizar' : 'Salvar' }}</button>
+			</footer>
+		</form>
+	</div>
+	
+</body>
+</html>

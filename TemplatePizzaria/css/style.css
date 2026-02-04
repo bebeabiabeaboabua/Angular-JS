@@ -1,0 +1,373 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto+Condensed:400,300,400italic,700,700italic,300italic);
+@import url(https://cdnjs.cloudflare.com/ajax/libs/normalize/4.1.1/normalize.min.css);
+
+:root{
+  /* paleta */
+  --cream: rgba(255, 245, 240, 0.78);
+  --glass: rgba(255, 255, 255, 0.18);
+  --glass-strong: rgba(255, 255, 255, 0.26);
+
+  --brown-900: #2b1b14;
+  --brown-700: #4a2f25;
+  --brown-500: #6b4333;
+
+  --pink-300: #f7b2b2; /* vermelho clarinho/rosé */
+  --pink-400: #f09a9a;
+
+  --shadow: 0 12px 35px rgba(0,0,0,0.35);
+  --shadow-soft: 0 10px 25px rgba(0,0,0,0.22);
+
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+
+  --blur: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto Condensed', sans-serif;
+  padding: 0 20px 200px;
+
+  /* fundo */
+  background-image: url('../img/fundobolo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  color: rgba(255,255,255,0.92);
+  position: relative;
+}
+
+/* overlay escuro + quentinho por cima do fundo */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(43, 27, 20, 0.55),
+    rgba(74, 47, 37, 0.35)
+  );
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  z-index: -1;
+}
+
+/* tipografia */
+h1 {
+  font-size: 3em;
+  letter-spacing: 0.5px;
+  margin: 0 0 18px;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* inputs bonitinhos */
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.14);
+
+  color: rgba(255,255,255,0.92);
+  outline: none;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+
+input::placeholder, textarea::placeholder{
+  color: rgba(255,255,255,0.65);
+}
+
+input:focus, textarea:focus{
+  border-color: rgba(247, 178, 178, 0.70);
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  transform: translateY(-1px);
+}
+
+/* botões com cara moderna */
+button {
+  display: inline-block;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, background .2s ease;
+}
+
+button:active{
+  transform: translateY(1px) scale(0.99);
+}
+
+.container {
+  width: 780px;
+  max-width: 92vw;
+  margin: 0 auto;
+}
+
+/* card do pedido: glass */
+.lista-pedidos .pedido {
+  position: relative;
+  border-radius: var(--radius-xl);
+  margin-bottom: 26px;
+  padding: 22px;
+
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* cartão com imagem lateral */
+.lista-pedidos .pedido.com-cartaz {
+  overflow: hidden;
+  padding-left: 200px;
+}
+
+.lista-pedidos .pedido img {
+  position: absolute;
+  width: 180px;
+  max-height: 260px;
+
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  opacity: 0.95;
+}
+
+/* título do pedido */
+.lista-pedidos .pedido h1 {
+  margin: 0;
+  font-size: 1.55em;
+  color: rgba(255,255,255,0.96);
+}
+
+/* lista */
+.lista-pedidos .pedido ul {
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.lista-pedidos .pedido li{
+  padding: 7px 0;
+  color: rgba(255,255,255,0.88);
+}
+
+.lista-pedidos .pedido strong{
+  color: rgba(255,255,255,0.96);
+}
+
+/* botão excluir (X) */
+.lista-pedidos .pedido .del {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  background: rgba(240, 154, 154, 0.16);
+  border: 1px solid rgba(240, 154, 154, 0.35);
+
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+
+  display: grid;
+  place-items: center;
+
+  color: rgba(255,255,255,0.92);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+}
+
+.lista-pedidos .pedido .del:hover{
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.lista-pedidos .pedido .del:after {
+  content: '\00D7';
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* botão editar */
+.lista-pedidos .pedido button[title="Editar"]{
+  margin-top: 12px;
+  background: linear-gradient(135deg, rgba(247, 178, 178, 0.9), rgba(240, 154, 154, 0.7));
+  color: var(--brown-900);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.22);
+}
+
+.lista-pedidos .pedido button[title="Editar"]:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* formulário com glass também */
+.form-pedidos {
+  margin-top: 34px;
+  padding: 22px;
+
+  border-radius: var(--radius-xl);
+  background: var(--glass-strong);
+  border: 1px solid rgba(255,255,255,0.18);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: var(--shadow);
+  color: rgba(255,255,255,0.92);
+}
+
+.form-pedidos h1 {
+  font-size: 2em;
+  margin-top: 0;
+}
+
+.form-pedidos .form-campo {
+  margin-bottom: 12px;
+}
+
+.form-pedidos .form-campo.pequeno input {
+  width: 120px;
+}
+
+.form-pedidos .form-campo.medio input {
+  width: 55%;
+}
+
+.form-pedidos .form-campo label {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: rgba(255,255,255,0.86);
+}
+
+/* footer */
+.form-pedidos footer {
+  margin-top: 26px;
+  text-align: right;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* botão salvar */
+.form-pedidos button[type="submit"] {
+  background: linear-gradient(135deg, rgba(247, 178, 178, 0.95), rgba(240, 154, 154, 0.72));
+  color: var(--brown-900);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.form-pedidos button[type="submit"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* botão limpar */
+.form-pedidos button[type="reset"] {
+  background: rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.20);
+}
+
+.form-pedidos button[type="reset"]:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.20);
+}
+
+/* mensagem sem pedidos */
+.sem-pedidos {
+  margin-top: 60px;
+  text-align: center;
+
+  color: rgba(255,255,255,0.92);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+
+  padding: 30px 40px;
+  border-radius: var(--radius-xl);
+
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(247, 178, 178, 0.25);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: var(--shadow-soft);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* animação */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* responsivo básico */
+@media (max-width: 680px){
+  h1{ font-size: 2.2em; }
+
+  .lista-pedidos .pedido.com-cartaz{
+    padding-left: 22px;
+    padding-top: 210px;
+  }
+
+  .lista-pedidos .pedido img{
+    width: 180px;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%);
+  }
+
+  .form-pedidos footer{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-pedidos button{
+    width: 100%;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 30px;
+  margin-bottom: 20px;
+
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
